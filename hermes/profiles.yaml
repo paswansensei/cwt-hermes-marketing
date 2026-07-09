@@ -1,0 +1,50 @@
+
+
+profiles:
+  - name: marketing-manager
+    model_provider: openrouter
+    model: ${OPENROUTER_MODEL}
+    skills:
+      - marketing-manager
+      - competitor-research
+    vault_path: ./vault
+    description: >
+      Owns marketing strategy and competitor research for CrowdWisdomTrading.
+
+  - name: ads-manager
+    model_provider: openrouter
+    model: ${OPENROUTER_MODEL}
+    skills:
+      - ads-manager
+      - ad-pain-extractor
+      - ad-script-writer
+    vault_path: ./vault
+    description: >
+      Finds winning competitor ads via Apify, extracts their pain points and
+      structure, and drafts new CWT ad scripts.
+
+  - name: influencer-outreach
+    model_provider: openrouter
+    model: ${OPENROUTER_MODEL}
+    skills:
+      - influencer-outreach
+    vault_path: ./vault
+    description: >
+      Finds >200K-subscriber retail-trading creators and drafts personalized
+      cold outreach for human review.
+
+  - name: content-calendar
+    model_provider: openrouter
+    model: ${OPENROUTER_MODEL}
+    skills:
+      - content-calendar
+    vault_path: ./vault
+    description: >
+      Turns approved strategy and ad concepts into a 30-day organic content
+      calendar. The team's "bonus" fourth agent.
+
+# All four profiles register with the same Telegram bot token via
+# `hermes gateway`; route to a given agent in Telegram with /profile
+# <name> then the skill command, e.g.:
+#   /profile ads-manager
+#   /ads-manager find winning ads for options trading
